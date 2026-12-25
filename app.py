@@ -878,3 +878,32 @@ if (
                     width="stretch",
                     hide_index=True,
                 )
+
+                # -------------------------------------------------
+        # DOWNLOAD RECONCILIATION REPORT
+        # -------------------------------------------------
+
+        st.divider()
+
+        st.subheader(
+            "5. Download your Excel reconciliation report"
+        )
+
+        st.caption(
+            "Your reconciliation report is ready. "
+            "Download the Excel workbook for further review."
+        )
+
+        st.download_button(
+            label="⬇️ Download Excel Reconciliation Report",
+            data=result["report_bytes"],
+            file_name=(
+                f"ReconcilePro_Reconciliation_Report_"
+                f"{date.today().isoformat()}.xlsx"
+            ),
+            mime=(
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet"
+            ),
+            key="download_reconciliation_report",
+        )
